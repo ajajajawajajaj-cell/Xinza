@@ -1,0 +1,470 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<title>WELCOME TO WEB XINZA</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='-5 -5 110 110'><polygon points='100,50 82.8,58.8 93.3,75 74,74 75,93.3 58.8,82.8 50,100 41.2,82.8 25,93.3 26,74 6.7,75 17.2,58.8 0,50 17.2,41.2 6.7,25 26,26 25,6.7 41.2,17.2 50,0 58.8,17.2 75,6.7 74,26 93.3,25 82.8,41.2' fill='%23ffd23f' stroke='%23111' stroke-width='6' stroke-linejoin='round'/><text x='50' y='67' font-size='54' font-weight='900' text-anchor='middle' fill='%23e63946' stroke='%23111' stroke-width='3' font-family='Impact,Arial Black,sans-serif'>G</text></svg>">
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Bangers&family=Comic+Neue:wght@400;700&display=swap');
+:root{
+  color-scheme: light;
+  --paper:#fffdf5; --ink:#111; --red:#e63946; --yellow:#ffd23f;
+  --text:#111; --muted:#444;
+  --star:polygon(100% 50%,82.8% 58.8%,93.3% 75%,74% 74%,75% 93.3%,58.8% 82.8%,50% 100%,41.2% 82.8%,25% 93.3%,26% 74%,6.7% 75%,17.2% 58.8%,0% 50%,17.2% 41.2%,6.7% 25%,26% 26%,25% 6.7%,41.2% 17.2%,50% 0%,58.8% 17.2%,75% 6.7%,74% 26%,93.3% 25%,82.8% 41.2%);
+  box-sizing:border-box;
+  padding-top:env(safe-area-inset-top,0px); padding-bottom:env(safe-area-inset-bottom,0px);
+}
+*,*::before,*::after{box-sizing:inherit}
+html{height:100%;scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;min-height:100%;color:var(--text);font-family:'Comic Neue','Comic Sans MS',system-ui,-apple-system,sans-serif;font-weight:700;overflow-x:hidden;
+  background:var(--paper) radial-gradient(rgba(0,0,0,.13) 1.2px,transparent 1.7px) 0 0/10px 10px}
+
+/* latar garis kecepatan */
+.bg{position:fixed;inset:0;z-index:-1;pointer-events:none;
+  background:repeating-conic-gradient(from 0deg at 50% 38%,rgba(0,0,0,.09) 0 1.5deg,transparent 1.5deg 6deg);
+  -webkit-mask:radial-gradient(circle at 50% 38%,transparent 22%,#000 85%);mask:radial-gradient(circle at 50% 38%,transparent 22%,#000 85%)}
+
+/* panel manga */
+.glass{position:relative;background:#fff;border:3px solid var(--ink);border-radius:6px;box-shadow:5px 5px 0 var(--ink)}
+
+.wrap{position:relative;max-width:720px;margin:0 auto;padding:48px 20px 64px}
+header{text-align:center;margin-bottom:34px}
+.logo{width:76px;height:76px;margin:0 auto 18px;border-radius:50%;display:grid;place-items:center;background:var(--yellow)}
+.logo svg{width:38px;height:38px;fill:var(--ink)}
+h1{font-family:'Bangers',Impact,sans-serif;font-weight:400;text-transform:uppercase;font-size:clamp(2.4rem,9vw,4rem);line-height:1;margin:0 0 20px;letter-spacing:.04em;
+  color:#fff;-webkit-text-stroke:2px var(--ink);paint-order:stroke fill;text-shadow:4px 4px 0 var(--red);transform:rotate(-2deg)}
+header p{position:relative;display:inline-block;margin:0 auto;max-width:34ch;padding:12px 18px;background:#fff;border:3px solid var(--ink);border-radius:18px;font-size:1.02rem;line-height:1.45}
+header p::after{content:"";position:absolute;top:-10px;left:50%;width:16px;height:16px;margin-left:-8px;background:#fff;border-left:3px solid var(--ink);border-top:3px solid var(--ink);transform:rotate(45deg)}
+
+.search{display:flex;align-items:center;gap:10px;padding:0 16px;margin:0 0 20px}
+.search input{flex:1;min-width:0;height:52px;background:none;border:0;outline:0;color:var(--text);font:inherit;font-size:1rem}
+.search input::placeholder{color:#777}
+.search:focus-within{box-shadow:5px 5px 0 var(--red)}
+
+.list{display:grid;gap:16px}
+.card{display:flex;align-items:center;gap:16px;padding:14px;text-decoration:none;color:inherit;transition:transform .15s,box-shadow .15s}
+.card:hover,.card:focus-visible{transform:translate(-3px,-3px);box-shadow:8px 8px 0 var(--ink);outline:0}
+.card:focus-visible{box-shadow:8px 8px 0 var(--red)}
+.card:active{transform:translate(3px,3px);box-shadow:2px 2px 0 var(--ink)}
+.ico{flex:none;width:58px;height:58px;border:3px solid var(--ink);border-radius:8px;display:grid;place-items:center;font-size:1.6rem;
+  background:radial-gradient(rgba(0,0,0,.28) 1px,transparent 1.6px) 0 0/6px 6px,linear-gradient(145deg,var(--c1),var(--c2));box-shadow:3px 3px 0 var(--ink)}
+.info{flex:1;min-width:0}
+.info h2{margin:0 0 3px;font-family:'Bangers',Impact,sans-serif;font-weight:400;font-size:1.35rem;letter-spacing:.04em;text-transform:uppercase}
+.info p{margin:0;color:var(--muted);font-size:.95rem;line-height:1.35}
+.join{flex:none;padding:8px 18px;border:3px solid var(--ink);border-radius:6px;font-family:'Bangers',Impact,sans-serif;font-size:1.15rem;letter-spacing:.06em;color:#fff;background:var(--red);box-shadow:3px 3px 0 var(--ink)}
+.i{width:1.3em;height:1.3em;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.ico .i{width:34px;height:34px;fill:#fff;stroke:var(--ink);stroke-width:2.2}
+.sico{display:grid;place-items:center}.sico .i{width:24px;height:24px;stroke-width:3}
+.tools button{display:grid;place-items:center}.tools .i{width:20px;height:20px}
+.join{display:inline-flex;align-items:center;justify-content:center;gap:6px}
+.join .i{width:20px;height:20px;stroke-width:3.2}
+.empty{text-align:center;color:var(--muted);padding:28px 16px;display:none}
+footer{text-align:center;margin-top:30px;color:var(--muted);font-size:.9rem}
+
+@media (max-width:480px){
+  .card{flex-wrap:wrap}
+  .join{width:100%;text-align:center}
+}
+
+/* animasi pembuka: ledakan manga */
+.intro{position:fixed;inset:0;z-index:50;display:grid;place-items:center;
+  background:var(--paper) radial-gradient(rgba(0,0,0,.13) 1.2px,transparent 1.7px) 0 0/10px 10px;
+  clip-path:circle(150% at 50% 50%);animation:introOut .9s cubic-bezier(.7,0,.2,1) 1.9s forwards}
+.orb{width:230px;height:230px;position:relative;background:var(--ink);clip-path:var(--star);animation:orb 1.9s cubic-bezier(.6,0,.2,1) forwards}
+.orb::before{content:"";position:absolute;inset:12px;background:var(--yellow);clip-path:var(--star)}
+.orb::after{content:"DUARRRR!";position:absolute;inset:0;display:grid;place-items:center;font-family:'Bangers',Impact,sans-serif;font-size:2.4rem;letter-spacing:.05em;color:var(--red);-webkit-text-stroke:1.5px var(--ink);paint-order:stroke fill;transform:rotate(-8deg)}
+.intro span{position:absolute;margin-top:270px;font-family:'Bangers',Impact,sans-serif;font-size:1.2rem;letter-spacing:.1em;color:var(--ink);animation:fadeText 1.9s ease forwards}
+@keyframes orb{
+  0%{transform:scale(.1) rotate(-25deg);opacity:0}
+  25%{transform:scale(1.05) rotate(4deg);opacity:1}
+  40%{transform:scale(.97) rotate(-3deg)}
+  55%{transform:scale(1.03) rotate(3deg)}
+  70%{transform:scale(1) rotate(-1deg)}
+  100%{transform:scale(1.25) rotate(0)}
+}
+@keyframes fadeText{0%,15%{opacity:0}35%,75%{opacity:1}100%{opacity:0}}
+@keyframes introOut{to{clip-path:circle(0% at 50% 50%);visibility:hidden}}
+
+/* konten masuk setelah intro */
+.in{opacity:0;transform:translateY(24px) scale(.95);
+  animation:rise .5s cubic-bezier(.2,.9,.3,1.3) forwards;animation-delay:calc(2.1s + var(--i,0)*.09s)}
+@keyframes rise{to{opacity:1;transform:none}}
+h1.in{--rot:-2deg}
+
+
+/* efek setelah menekan Gabung */
+.joinfx{position:fixed;inset:0;z-index:55;display:none;place-items:center;pointer-events:none;overflow:hidden;
+  background:var(--paper) radial-gradient(rgba(0,0,0,.13) 1.2px,transparent 1.7px) 0 0/10px 10px}
+.joinfx::before{content:"";position:absolute;inset:-20%;background:repeating-conic-gradient(from 0deg at 50% 50%,var(--ink) 0 1.2deg,transparent 1.2deg 5deg);
+  -webkit-mask:radial-gradient(circle,transparent 28%,#000 75%);mask:radial-gradient(circle,transparent 28%,#000 75%);animation:fxSpin 1.8s linear forwards}
+.joinfx.show{display:grid;animation:fxLife 1.8s ease forwards}
+.fxburst{position:relative;width:min(78vw,340px);aspect-ratio:1;background:var(--ink);clip-path:var(--star);display:grid;place-items:center;animation:fxPop .55s cubic-bezier(.2,.9,.3,1.4) both}
+.fxburst::before{content:"";position:absolute;inset:14px;background:var(--yellow);clip-path:var(--star)}
+.fxburst b{position:relative;font-family:'Bangers',Impact,sans-serif;font-weight:400;font-size:clamp(2.4rem,12vw,3.6rem);letter-spacing:.05em;color:var(--red);-webkit-text-stroke:2px var(--ink);paint-order:stroke fill;transform:rotate(-8deg)}
+.fxcap{position:absolute;left:50%;bottom:calc(14% + env(safe-area-inset-bottom,0px));transform:translateX(-50%);max-width:88vw;padding:10px 18px;background:#fff;border:3px solid var(--ink);box-shadow:4px 4px 0 var(--ink);font-weight:700;text-align:center;animation:fxCap .5s .25s cubic-bezier(.2,.9,.3,1.3) both}
+#goDlg .dlg p{margin:0;font-size:1rem}
+#goDlg .dlg p b{font-family:'Bangers',Impact,sans-serif;font-weight:400;font-size:1.25rem;letter-spacing:.04em}
+.url{padding:8px 10px;border:2px dashed var(--ink);background:#fff;font-size:.82rem;color:var(--muted);word-break:break-all}
+@keyframes fxLife{0%{opacity:0}8%{opacity:1}80%{opacity:1}100%{opacity:0}}
+@keyframes fxPop{0%{transform:scale(.1) rotate(-30deg)}60%{transform:scale(1.08) rotate(4deg)}100%{transform:scale(1) rotate(0)}}
+@keyframes fxCap{from{opacity:0;transform:translate(-50%,24px)}}
+@keyframes fxSpin{to{transform:rotate(12deg) scale(1.1)}}
+
+@media (prefers-reduced-motion:reduce){
+  .joinfx{display:none!important}
+  .intro{display:none}
+  .in{animation:none;opacity:1;transform:none}
+  .card{transition:none}
+}
+
+/* foto ikon */
+.ico{overflow:hidden}
+.ico img{width:100%;height:100%;object-fit:cover;display:block}
+.logo{overflow:hidden}.logo img{width:100%;height:100%;object-fit:cover;display:block}
+.photo{display:flex;align-items:center;gap:12px}
+.pv{flex:none;width:58px;height:58px;border:3px solid var(--ink);border-radius:8px;background:#fff;display:grid;place-items:center;overflow:hidden;box-shadow:3px 3px 0 var(--ink);font-size:.7rem;color:var(--muted);text-align:center;line-height:1.1}
+.pv img{width:100%;height:100%;object-fit:cover;display:block}
+.pbtns{display:flex;gap:8px;flex-wrap:wrap}
+
+/* ===== robot AI pemasang tombol ===== */
+.wait{opacity:0;pointer-events:none}
+.drop{animation:dropIn .45s cubic-bezier(.2,.9,.3,1.25) backwards}
+@keyframes dropIn{0%{opacity:0;transform:translateY(-80px) scale(.9) rotate(-2deg)}60%{opacity:1;transform:translateY(6px) scale(1.02,.97)}100%{opacity:1;transform:none}}
+.bot{position:absolute;left:0;top:0;width:64px;z-index:30;pointer-events:none;transition:transform .65s cubic-bezier(.5,0,.2,1)}
+.bot svg{display:block;width:64px;height:92px;overflow:visible;animation:bob .7s ease-in-out infinite alternate}
+@keyframes bob{to{transform:translateY(-6px)}}
+.bot .flame{transform-origin:32px 78px;animation:flick .12s linear infinite alternate}
+@keyframes flick{to{transform:scaleY(1.35)}}
+.bot .eye{transform-box:fill-box;transform-origin:center;animation:blink 3s infinite}
+@keyframes blink{0%,92%,100%{transform:scaleY(1)}96%{transform:scaleY(.1)}}
+.bot .arm{transition:transform .15s}
+.bot .armL{transform-origin:18px 50px}.bot .armR{transform-origin:46px 50px}
+.bot.place .arm{transform:translateY(5px)}
+.bot .held{transition:transform .3s,opacity .3s}
+.bot.place .held,.bot.done .held{transform:translateY(26px);opacity:0}
+.bot.wave .armR{animation:wave .35s ease-in-out infinite alternate}
+@keyframes wave{from{transform:rotate(-105deg)}to{transform:rotate(-150deg)}}
+.say{position:absolute;left:100%;top:4px;margin-left:6px;padding:3px 10px;background:#fff;border:3px solid var(--ink);border-radius:12px;box-shadow:3px 3px 0 var(--ink);font-family:'Bangers',Impact,sans-serif;font-size:1rem;letter-spacing:.05em;white-space:nowrap}
+.bot.flip .say{left:auto;right:100%;margin:0 6px 0 0}
+.sfx{position:absolute;z-index:31;pointer-events:none;font-family:'Bangers',Impact,sans-serif;font-size:1.8rem;letter-spacing:.05em;color:var(--red);-webkit-text-stroke:1.5px var(--ink);paint-order:stroke fill;animation:sfx .8s ease-out forwards}
+@keyframes sfx{0%{opacity:0;transform:scale(.3) rotate(-10deg)}25%{opacity:1;transform:scale(1.2) rotate(-6deg)}100%{opacity:0;transform:translateY(-16px) scale(1) rotate(-6deg)}}
+
+/* ===== fitur kelola grup ===== */
+.admin{display:flex;flex-wrap:wrap;gap:8px;padding:12px;margin:0 0 18px}
+.admin[hidden]{display:none}
+.btn{font:inherit;font-weight:700;font-size:.92rem;color:var(--ink);cursor:pointer;padding:8px 16px;border-radius:6px;border:2px solid var(--ink);background:#fff;box-shadow:3px 3px 0 var(--ink);transition:transform .12s,box-shadow .12s}
+.btn:hover{transform:translate(-1px,-1px);box-shadow:4px 4px 0 var(--ink)}
+.btn:active{transform:translate(2px,2px);box-shadow:1px 1px 0 var(--ink)}
+.btn:focus-visible,.linkbtn:focus-visible,.tools button:focus-visible,.sw:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+.btn.main{background:var(--yellow)}
+.btn.danger{color:var(--red)}
+.linkbtn{font:inherit;color:var(--muted);background:none;border:0;text-decoration:underline;cursor:pointer;margin-top:8px}
+.tools{display:flex;gap:6px;flex:none}
+.tools button{width:38px;height:38px;border-radius:6px;border:2px solid var(--ink);background:#fff;box-shadow:2px 2px 0 var(--ink);cursor:pointer;font-size:1rem}
+.pop{animation:popIn .45s cubic-bezier(.2,.9,.3,1.4)}
+@keyframes popIn{from{opacity:0;transform:scale(.8) rotate(-3deg)}}
+dialog{border:0;padding:0;background:transparent;color:var(--text);width:min(440px,92vw)}
+dialog::backdrop{background:rgba(0,0,0,.6)}
+dialog[open]{animation:popIn .35s cubic-bezier(.2,.9,.3,1.4)}
+.dlg{padding:22px;display:grid;gap:12px;background:var(--paper)}
+.dlg h3{margin:0;font-family:'Bangers',Impact,sans-serif;font-weight:400;font-size:1.6rem;letter-spacing:.05em;text-transform:uppercase}
+.field{display:grid;gap:5px;font-size:.9rem;color:var(--muted)}
+.field input{width:100%;height:46px;border-radius:6px;border:2px solid var(--ink);background:#fff;color:var(--text);font:inherit;font-size:1rem;padding:0 14px;outline:0}
+.field input:focus{box-shadow:3px 3px 0 var(--red)}
+.sws{display:flex;gap:10px;flex-wrap:wrap}
+.sw{width:36px;height:36px;border-radius:6px;border:2px solid var(--ink);cursor:pointer;background:linear-gradient(145deg,var(--c1),var(--c2))}
+.sw[aria-pressed=true]{box-shadow:0 0 0 3px #fff,0 0 0 6px var(--ink)}
+.row{display:flex;gap:8px;justify-content:flex-end;margin-top:4px}
+.err{color:var(--red);font-size:.9rem;min-height:1.1em;margin:0}
+.toast{position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom,0px));transform:translate(-50%,30px);opacity:0;padding:10px 20px;border-radius:6px;background:var(--yellow);z-index:60;pointer-events:none;transition:.3s cubic-bezier(.2,.9,.3,1.3)}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+</style>
+</head>
+<body>
+<div class="bg"></div>
+
+<div class="intro" aria-hidden="true"><div class="orb"></div><span>Memproses web...</span></div>
+
+<main class="wrap">
+  <header>
+    <div class="logo glass in" style="--i:0">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h16a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H9l-5 4v-4a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2Z"/></svg>
+    </div>
+    <h1 class="in" style="--i:1">mau cari apa?</h1>
+    <p class="in" style="--i:2">Pilih kebutuhan yg anda cari, lalu tekan GABUNG.</p>
+  </header>
+
+  <label class="glass search in" style="--i:3">
+    <span class="sico" aria-hidden="true"><svg class="i" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l5 5"/></svg></span>
+    <input id="q" type="search" placeholder="Cari grup" aria-label="Cari grup" autocomplete="off">
+  </label>
+
+  <div class="admin glass" id="bar" hidden>
+    <button class="btn main" id="addBtn">+ Tambah grup</button>
+    <button class="btn" id="logoBtn">Ganti logo</button>
+    <button class="btn" id="expBtn">Ekspor</button>
+    <button class="btn" id="impBtn">Impor</button>
+    <button class="btn danger" id="resetBtn">Reset</button>
+    <button class="btn" id="exitBtn">Selesai</button>
+    <input type="file" id="file" accept="application/json,.json" hidden>
+    <input type="file" id="logoFile" accept="image/*" hidden>
+  </div>
+  <section class="list" id="list"></section>
+  <p class="empty glass" id="empty">Grup tidak ditemukan. Coba kata kunci lain.</p>
+  <footer class="in" style="--i:9">Link grup bisa berubah. Kalau penuh, tanyakan ke admin.<br><button class="linkbtn" id="adminBtn">Kelola grup</button></footer>
+</main>
+
+<dialog id="pinDlg"><form class="glass dlg" id="pinForm" method="dialog">
+  <h3>Masuk mode kelola</h3>
+  <label class="field">PIN<input id="pin" type="password" inputmode="numeric" autocomplete="off"></label>
+  <p class="err" id="pinErr"></p>
+  <div class="row"><button type="button" class="btn" data-close>Batal</button><button class="btn main">Masuk</button></div>
+</form></dialog>
+
+<dialog id="gDlg"><form class="glass dlg" id="gForm" method="dialog">
+  <h3 id="gTitle">Tambah grup</h3>
+  <label class="field">Nama grup<input id="fName" maxlength="40" required></label>
+  <label class="field">Deskripsi singkat<input id="fDesc" maxlength="90"></label>
+  <label class="field">Link grup WhatsApp<input id="fLink" type="url" placeholder="https://chat.whatsapp.com/..." required></label>
+  <label class="field">Emoji (dipakai jika tanpa foto)<input id="fEmoji" maxlength="4" placeholder="💬"></label>
+  <div class="field">Foto ikon (opsional)
+    <div class="photo"><div class="pv" id="pv"></div><div class="pbtns"><button type="button" class="btn" id="pickImg">Pilih foto</button><button type="button" class="btn danger" id="delImg">Hapus foto</button></div></div>
+    <input type="file" id="fImg" accept="image/*" hidden>
+  </div>
+  <div class="field">Warna<div class="sws" id="sws"></div></div>
+  <p class="err" id="gErr"></p>
+  <div class="row"><button type="button" class="btn" data-close>Batal</button><button class="btn main">Simpan</button></div>
+</form></dialog>
+
+<dialog id="goDlg"><div class="glass dlg">
+  <h3>Buka situs web ini?</h3>
+  <p>Kamu akan menuju <b id="goName"></b></p>
+  <div class="url" id="goUrl"></div>
+  <div class="row"><button type="button" class="btn" data-close>Batal</button><button type="button" class="btn main" id="goYes">Buka!</button></div>
+</div></dialog>
+
+<div class="joinfx" id="fx" aria-hidden="true"><div class="fxburst"><b id="fxTxt">GABUNG!</b></div><div class="fxcap" id="fxSub"></div></div>
+
+<div class="toast glass" id="toast" role="status"></div>
+
+<script>
+/* ====== PENGATURAN ====== */
+const ADMIN_PIN="982011"; /* ganti PIN. Kosongkan "" kalau tidak mau pakai PIN */
+const KEY="XINZA";
+const DEFAULTS=[
+  {name:"saluran info garage23", desc:"Kabar resmi dan pengumuman penting.", emoji:"📢", c:["#7a6bff","#4de1d2"], link:"https://whatsapp.com/channel/0029VbC9e9YCnA7nHTfjqT0M"},
+  {name:"BASE CAMP GARAGE23 ", desc:"Tempat garage23 bebas ngobrol dan kenalan.", emoji:"🏠", c:["#ff5fa2","#ffc46b"], link:"https://chat.whatsapp.com/KODE_GRUP_2"},
+];
+const COLORS=[["#7a6bff","#4de1d2"],["#ff5fa2","#ffc46b"],["#4de1d2","#3b82f6"],["#ffc46b","#ff5fa2"],["#7a6bff","#ff5fa2"],["#34d399","#22d3ee"]];
+/* ======================== */
+
+const $=id=>document.getElementById(id);
+const okImg=u=>/^(data:image\/(jpeg|png|webp|gif);base64,|https:\/\/)/i.test(u||'')?String(u):'';
+const RM=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const P={
+  edit:'<path d="M4 20l1.2-4.3L16 4.9a2 2 0 0 1 2.8 0l.3.3a2 2 0 0 1 0 2.8L8.3 18.8z"/><path d="M14 7l3 3"/>',
+  del:'<path d="M4 7h16"/><path d="M9 7V4h6v3"/><path d="M6 7l1 13h10l1-13"/><path d="M10 11v5M14 11v5"/>',
+  arrow:'<path d="M5 12h13M13 6l6 6-6 6"/>',
+  mega:'<path d="M3 10v4h4l8 4V6L7 10z"/><path d="M18 9a4 4 0 0 1 0 6"/><path d="M7 14l1 5h3l-1-4"/>',
+  home:'<path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/><path d="M10 20v-6h4v6"/>',
+  chat:'<path d="M4 5h16v11H10l-4 4v-4H4z"/><path d="M8 9.5h8M8 12.5h5"/>'
+};
+const MAP={'📢':'mega','🏠':'home','💬':'chat'};
+const ic=n=>`<svg class="i" viewBox="0 0 24 24" aria-hidden="true">${P[n]}</svg>`;
+const icon=e=>MAP[e]?ic(MAP[e]):esc(e);
+const list=$('list'),empty=$('empty'),q=$('q');
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const safe=u=>/^https:\/\//i.test(u)?u:'#';
+const uid=()=>Math.random().toString(36).slice(2,9);
+const clean=g=>({id:g.id||uid(),name:String(g.name||'').slice(0,40),desc:String(g.desc||'').slice(0,90),emoji:String(g.emoji||'💬').slice(0,4),c:Array.isArray(g.c)&&g.c.length==2?g.c.map(String):COLORS[0],link:String(g.link||''),img:okImg(g.img)});
+
+let groups=load(),admin=false,first=true,fresh=null,editId=null,colorIdx=0;
+
+function load(){
+  try{const r=localStorage.getItem(KEY);if(r){const a=JSON.parse(r);if(Array.isArray(a))return a.map(clean)}}catch(e){}
+  return DEFAULTS.map(clean);
+}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(groups))}catch(e){toast('Tidak bisa menyimpan di browser ini')}}
+let tt;function toast(m){const t=$('toast');t.textContent=m;t.classList.add('show');clearTimeout(tt);tt=setTimeout(()=>t.classList.remove('show'),2200)}
+
+function render(){
+  const v=q.value.trim().toLowerCase();let n=0;list.innerHTML='';
+  groups.forEach((g,i)=>{
+    if(v&&!(g.name+' '+g.desc).toLowerCase().includes(v))return;n++;
+    const a=document.createElement('a');
+    a.className='card glass'+(first?(RM?' in':' wait'):g.id===fresh?' pop':'');
+    a.href=safe(g.link);a.target='_blank';a.rel='noopener noreferrer';
+    a.style.setProperty('--i',4+i);a.style.setProperty('--c1',g.c[0]);a.style.setProperty('--c2',g.c[1]);
+    a.innerHTML=`<div class="ico">${g.img?`<img src="${esc(g.img)}" alt="">`:icon(g.emoji)}</div><div class="info"><h2>${esc(g.name)}</h2><p>${esc(g.desc)}</p></div>`+
+      (admin?`<div class="tools"><button data-act="edit" data-id="${g.id}" aria-label="Ubah ${esc(g.name)}">${ic('edit')}</button><button data-act="del" data-id="${g.id}" aria-label="Hapus ${esc(g.name)}">${ic('del')}</button></div>`:'<span class="join">GABUNG'+ic('arrow')+'</span>');
+    list.appendChild(a);
+  });
+  empty.textContent=groups.length?'Grup tidak ditemukan. Coba kata kunci lain.':'Belum ada grup. Masuk mode kelola untuk menambah.';
+  empty.style.display=n?'none':'block';
+  first=false;fresh=null;
+}
+q.addEventListener('input',render);
+
+let goUrl='',goName='';
+function askGo(u,n){goUrl=u;goName=n.trim();$('goName').textContent=goName;$('goUrl').textContent=u;$('goDlg').showModal()}
+$('goYes').onclick=()=>{$('goDlg').close();window.open(goUrl,'_blank','noopener,noreferrer');joinFx(goName)};
+function joinFx(name){
+  if(matchMedia('(prefers-reduced-motion:reduce)').matches)return;
+  const f=$('fx'),w=['TW!','GASS!','FAHHH!','DUARRRR!'];
+  $('fxTxt').textContent=w[Math.floor(Math.random()*w.length)];
+  $('fxSub').textContent='Menuju '+name.trim()+'...';
+  f.classList.remove('show');void f.offsetWidth;f.classList.add('show');
+}
+$('fx').addEventListener('animationend',e=>{if(e.target.id==='fx')e.currentTarget.classList.remove('show')});
+
+list.addEventListener('click',e=>{
+  const b=e.target.closest('button[data-act]');
+  if(!b){const c=e.target.closest('a.card');if(c&&!admin&&c.getAttribute('href')!=='#'){e.preventDefault();askGo(c.href,c.querySelector('h2').textContent)}return}
+  e.preventDefault();
+  const g=groups.find(x=>x.id===b.dataset.id);if(!g)return;
+  if(b.dataset.act==='edit')openForm(g);
+  else if(confirm('Hapus grup "'+g.name+'"?')){groups=groups.filter(x=>x!==g);save();render();toast('Grup dihapus')}
+});
+
+/* robot AI: memasang kartu satu per satu */
+const BOT=`<svg viewBox="0 0 64 92" aria-hidden="true">
+<g class="flame"><path d="M24 78L32 92L40 78Z" fill="#ffa62b" stroke="#111" stroke-width="2.5" stroke-linejoin="round"/></g>
+<path d="M32 12V5" stroke="#111" stroke-width="3" stroke-linecap="round"/><circle cx="32" cy="5" r="4" fill="#e63946" stroke="#111" stroke-width="2.5"/>
+<rect x="6" y="22" width="6" height="12" rx="2" fill="#ffd23f" stroke="#111" stroke-width="2.5"/><rect x="52" y="22" width="6" height="12" rx="2" fill="#ffd23f" stroke="#111" stroke-width="2.5"/>
+<rect x="11" y="12" width="42" height="30" rx="9" fill="#fff" stroke="#111" stroke-width="3"/><rect x="16" y="18" width="32" height="18" rx="6" fill="#111"/>
+<ellipse class="eye" cx="25" cy="27" rx="4" ry="5" fill="#4de1d2"/><ellipse class="eye" cx="39" cy="27" rx="4" ry="5" fill="#4de1d2"/>
+<rect x="18" y="44" width="28" height="22" rx="6" fill="#ffd23f" stroke="#111" stroke-width="3"/><circle cx="32" cy="50" r="3" fill="#e63946" stroke="#111" stroke-width="2"/>
+<g class="arm armL"><path d="M18 50l-8 8" stroke="#111" stroke-width="5" stroke-linecap="round"/><circle cx="9" cy="59" r="4" fill="#fff" stroke="#111" stroke-width="2.5"/></g>
+<g class="arm armR"><path d="M46 50l8 8" stroke="#111" stroke-width="5" stroke-linecap="round"/><circle cx="55" cy="59" r="4" fill="#fff" stroke="#111" stroke-width="2.5"/></g>
+<g class="held"><rect x="10" y="60" width="44" height="16" rx="3" fill="#fff" stroke="#111" stroke-width="2.5"/><rect x="14" y="64" width="8" height="8" rx="2" fill="#7a6bff"/><rect x="38" y="64" width="12" height="8" rx="2" fill="#e63946" stroke="#111" stroke-width="1.5"/></g>
+</svg>`;
+function robotPlace(){
+  const cards=[...list.querySelectorAll('.card.wait')];
+  if(!cards.length)return;
+  const wrap=document.querySelector('.wrap'),sleep=ms=>new Promise(r=>setTimeout(r,ms)),fast=cards.length>6;
+  let stop=false,ly=0;
+  const bot=document.createElement('div');bot.className='bot';bot.setAttribute('aria-hidden','true');
+  bot.innerHTML='<div class="say"></div>'+BOT;wrap.appendChild(bot);
+  const say=bot.firstChild,W=()=>wrap.clientWidth-70;
+  function end(){if(stop)return;stop=true;document.removeEventListener('pointerdown',end);cards.forEach(c=>c.classList.remove('wait'));bot.remove()}
+  document.addEventListener('pointerdown',end);
+  function sfx(c){const s=document.createElement('span');s.className='sfx';s.textContent=['KLIK'][Math.random()*1|0];s.style.left=(c.offsetLeft+c.offsetWidth-110)+'px';s.style.top=(c.offsetTop-18)+'px';wrap.appendChild(s);setTimeout(()=>s.remove(),800)}
+  (async()=>{
+    bot.style.transition='none';bot.style.transform='translate(-100px,'+(cards[0].offsetTop-70)+'px)';void bot.offsetWidth;bot.style.transition='';
+    for(let i=0;i<cards.length&&!stop;i++){
+      const c=cards[i],right=i%2===1,x=right?W():6;ly=c.offsetTop-70;
+      bot.classList.toggle('flip',right);
+      say.textContent=fast?'Pasang!':'GRUB '+(i+1)+'!';
+      const r=c.getBoundingClientRect();
+      if(r.bottom>innerHeight-30||r.top<80)window.scrollBy({top:r.top-innerHeight/3,behavior:'smooth'});
+      bot.style.transform='translate('+x+'px,'+ly+'px)';
+      await sleep(fast?200:650);if(stop)return;
+      bot.classList.add('place');if(i===cards.length-1)bot.classList.add('done');
+      c.classList.remove('wait');c.classList.add('drop');sfx(c);
+      c.addEventListener('animationend',()=>c.classList.remove('drop'),{once:true});
+      await sleep(fast?120:380);if(stop)return;
+      bot.classList.remove('place');
+      await sleep(fast?60:260);
+    }
+    if(stop)return;
+    bot.classList.add('wave');say.textContent='DONE!';
+    await sleep(1100);if(stop)return;
+    bot.style.transform='translate('+(W()+130)+'px,'+(ly-170)+'px)';
+    await sleep(800);end();
+  })();
+}
+
+/* mode kelola */
+function setAdmin(on){admin=on;$('bar').hidden=!on;$('adminBtn').style.display=on?'none':'';render()}
+$('adminBtn').onclick=()=>{
+  if(!ADMIN_PIN){setAdmin(true);return}
+  $('pin').value='';$('pinErr').textContent='';$('pinDlg').showModal();$('pin').focus();
+};
+$('pinForm').addEventListener('submit',e=>{
+  if($('pin').value!==ADMIN_PIN){e.preventDefault();$('pinErr').textContent='PIN salah.';return}
+  setAdmin(true);toast('Mode kelola aktif');
+});
+$('exitBtn').onclick=()=>setAdmin(false);
+document.querySelectorAll('[data-close]').forEach(b=>b.onclick=()=>b.closest('dialog').close());
+
+/* form tambah / ubah */
+function paintSwatches(){
+  $('sws').innerHTML='';
+  COLORS.forEach((c,i)=>{
+    const b=document.createElement('button');b.type='button';b.className='sw';
+    b.style.setProperty('--c1',c[0]);b.style.setProperty('--c2',c[1]);
+    b.setAttribute('aria-label','Warna '+(i+1));b.setAttribute('aria-pressed',i===colorIdx);
+    b.onclick=()=>{colorIdx=i;paintSwatches()};
+    $('sws').appendChild(b);
+  });
+}
+function openForm(g){
+  editId=g?g.id:null;
+  $('gTitle').textContent=g?'Ubah grup':'Tambah grup';
+  $('fName').value=g?g.name:'';$('fDesc').value=g?g.desc:'';
+  $('fLink').value=g?g.link:'';$('fEmoji').value=g?g.emoji:'';
+  colorIdx=g?Math.max(0,COLORS.findIndex(c=>c[0]===g.c[0]&&c[1]===g.c[1])):0;
+  $('gErr').textContent='';imgData=g?(g.img||''):'';paintPv();paintSwatches();$('gDlg').showModal();$('fName').focus();
+}
+$('addBtn').onclick=()=>openForm(null);
+$('gForm').addEventListener('submit',e=>{
+  const link=$('fLink').value.trim();
+  if(!/^https:\/\/(chat\.whatsapp\.com|wa\.me|whatsapp\.com)\//i.test(link)){
+    e.preventDefault();$('gErr').textContent='Link harus berawal https://chat.whatsapp.com/';return;
+  }
+  const data=clean({id:editId,name:$('fName').value.trim(),desc:$('fDesc').value.trim(),emoji:$('fEmoji').value.trim(),c:COLORS[colorIdx],link,img:imgData});
+  if(editId){groups=groups.map(x=>x.id===editId?data:x);toast('Perubahan disimpan')}
+  else{groups.push(data);fresh=data.id;toast('Grup ditambahkan')}
+  save();render();
+});
+
+/* ekspor, impor, reset */
+$('expBtn').onclick=()=>{
+  const a=document.createElement('a');
+  a.href=URL.createObjectURL(new Blob([JSON.stringify(groups,null,2)],{type:'application/json'}));
+  a.download='grup-wa.json';a.click();URL.revokeObjectURL(a.href);toast('Data diekspor');
+};
+$('impBtn').onclick=()=>$('file').click();
+$('file').onchange=async e=>{
+  const f=e.target.files[0];e.target.value='';if(!f)return;
+  try{
+    const a=JSON.parse(await f.text());
+    if(!Array.isArray(a)||!a.every(x=>x&&x.name&&/^https:\/\//i.test(x.link||'')))throw 0;
+    if(!confirm('Ganti semua grup dengan '+a.length+' grup dari file ini?'))return;
+    groups=a.map(x=>clean({...x,id:null}));save();render();toast('Impor berhasil');
+  }catch(err){toast('File tidak valid')}
+};
+$('resetBtn').onclick=()=>{
+  if(!confirm('Kembalikan ke daftar awal? Perubahanmu akan hilang.'))return;
+  groups=DEFAULTS.map(clean);try{localStorage.removeItem(LOGOKEY)}catch(e){}paintLogo();save();render();toast('Daftar direset');
+};
+
+/* foto ikon & logo yang bisa diganti */
+const LOGOKEY="grupwa.logo",LOGO_SVG=document.querySelector('.logo').innerHTML;
+let imgData='';
+function shrink(file,size){return new Promise((ok,no)=>{
+  const u=URL.createObjectURL(file),im=new Image();
+  im.onload=()=>{const c=document.createElement('canvas');c.width=c.height=size;const x=c.getContext('2d'),m=Math.min(im.width,im.height);
+    x.fillStyle='#fff';x.fillRect(0,0,size,size);x.drawImage(im,(im.width-m)/2,(im.height-m)/2,m,m,0,0,size,size);
+    URL.revokeObjectURL(u);ok(c.toDataURL('image/jpeg',.82))};
+  im.onerror=()=>{URL.revokeObjectURL(u);no()};im.src=u})}
+function paintPv(){$('pv').innerHTML=imgData?`<img src="${esc(imgData)}" alt="">`:'Tanpa foto'}
+$('pickImg').onclick=()=>$('fImg').click();
+$('delImg').onclick=()=>{imgData='';paintPv()};
+$('fImg').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;
+  try{imgData=await shrink(f,160);paintPv();$('gErr').textContent=''}catch(err){$('gErr').textContent='Foto tidak bisa dibaca.'}};
+function paintLogo(){
+  let d='';try{d=okImg(localStorage.getItem(LOGOKEY))}catch(e){}
+  document.querySelector('.logo').innerHTML=d?`<img src="${esc(d)}" alt="">`:LOGO_SVG;
+}
+$('logoBtn').onclick=()=>$('logoFile').click();
+$('logoFile').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;
+  try{localStorage.setItem(LOGOKEY,await shrink(f,200));paintLogo();toast('Logo diganti')}catch(err){toast('Foto tidak bisa dibaca')}};
+paintLogo();
+
+render();
+if(!RM)setTimeout(robotPlace,2600);
+</script>
+</body>
+</html>
